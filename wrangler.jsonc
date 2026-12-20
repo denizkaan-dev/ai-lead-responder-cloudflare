@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lead-responder",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Dashboard and demo site. Files here are served before the Worker runs.
+  "assets": { "directory": "./public" },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "lead-responder",
+      // Replace with the id printed by: npx wrangler d1 create lead-responder
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Every minute: re-run any lead that got stuck, alert the owner if it keeps failing.
+  "triggers": { "crons": ["* * * * *"] },
+
+  // Lets src/ import the prompt templates in prompts/*.md as plain strings.
+  "rules": [{ "type": "Text", "globs": ["**/*.md"], "fallthrough": true }],
+
+  "observability": { "enabled": true }
+}

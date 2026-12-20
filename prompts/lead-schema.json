@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "properties": {
+    "category": {
+      "type": "string",
+      "enum": ["emergency", "service_request", "quote_request", "existing_customer", "spam", "other"]
+    },
+    "urgency": { "type": "integer", "enum": [1, 2, 3] },
+    "name": { "type": "string" },
+    "phone": { "type": "string" },
+    "address": { "type": "string" },
+    "problem": { "type": "string" },
+    "summary": { "type": "string" },
+    "language": { "type": "string" },
+    "reply_subject": { "type": "string" },
+    "reply_text": { "type": "string" }
+  },
+  "required": [
+    "category", "urgency", "name", "phone", "address",
+    "problem", "summary", "language", "reply_subject", "reply_text"
+  ],
+  "additionalProperties": false
+}

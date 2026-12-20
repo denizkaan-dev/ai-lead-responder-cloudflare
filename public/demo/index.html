@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northside Heating &amp; Air (demo)</title>
+<style>
+  :root { --navy: #14213d; --ink: #1f2937; --muted: #6b7280; --flame: #e8590c; --line: #e5e7eb; --bg: #f8f7f4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  .demo-bar { background: #fff4e6; color: #8a3b00; font-size: 13px; text-align: center; padding: 6px 12px; border-bottom: 1px solid #ffd8a8; }
+  .demo-bar.warn { background: #ffe3e3; color: #a61e1e; border-color: #ffc9c9; }
+  header { background: var(--navy); color: #fff; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; }
+  .logo { font-weight: 700; font-size: 19px; letter-spacing: .2px; }
+  .logo span { color: var(--flame); }
+  .call { color: #fff; text-decoration: none; font-weight: 600; }
+  .call small { display: block; font-weight: 400; color: #cbd5e1; font-size: 12px; text-align: right; }
+  .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; padding: 48px 0 56px; align-items: start; }
+  h1 { font-size: 40px; line-height: 1.15; margin: 0 0 16px; }
+  .lede { color: #cbd5e1; font-size: 18px; margin: 0 0 24px; }
+  .points { list-style: none; padding: 0; margin: 0; color: #e2e8f0; }
+  .points li { padding: 6px 0 6px 26px; position: relative; }
+  .points li::before { content: ""; position: absolute; left: 0; top: 14px; width: 12px; height: 12px; border-radius: 50%; background: var(--flame); }
+  .card { background: #fff; color: var(--ink); border-radius: 12px; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,.25); }
+  .card h2 { margin: 0 0 4px; font-size: 21px; }
+  .card p.sub { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 4px; }
+  input, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: #fff; }
+  input:focus, textarea:focus { outline: 2px solid #ffd8a8; border-color: var(--flame); }
+  textarea { min-height: 110px; resize: vertical; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  button { margin-top: 18px; width: 100%; padding: 12px; border: 0; border-radius: 8px; background: var(--flame); color: #fff; font: 600 16px/1 inherit; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: wait; }
+  .sent { display: none; text-align: center; padding: 24px 8px; }
+  .sent .clock { font: 700 44px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--navy); margin: 14px 0 6px; }
+  .sent p { color: var(--muted); margin: 6px 0; }
+  .services { padding: 40px 0 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .services div { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  .services h3 { margin: 0 0 6px; font-size: 17px; }
+  .services p { margin: 0; color: var(--muted); font-size: 14px; }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; padding: 20px 0 32px; }
+  @media (max-width: 820px) { .hero, .services { grid-template-columns: 1fr; } h1 { font-size: 32px; } }
+</style>
+</head>
+<body>
+<div class="demo-bar" id="demoBar">Demo site: Northside Heating &amp; Air is a fictional company, built to show the 60-Second Lead Responder.</div>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="logo">Northside <span>Heating</span> &amp; Air</div>
+      <a class="call" href="tel:+16145550142">(614) 555-0142<small>24/7 emergency line</small></a>
+    </div>
+    <div class="hero">
+      <div>
+        <h1>Furnace quit? We answer day and night.</h1>
+        <p class="lede">Heating and cooling repair, tune-ups and new systems across Columbus, Westerville, Dublin and Worthington.</p>
+        <ul class="points">
+          <li>Every message gets a reply within minutes, even at 2am</li>
+          <li>$89 diagnostic, waived if you go ahead with the repair</li>
+          <li>Free in-home estimates on new furnaces and heat pumps</li>
+        </ul>
+      </div>
+      <div class="card">
+        <form id="leadForm">
+          <h2>Request service</h2>
+          <p class="sub">Tell us what's going on and we'll get right back to you.</p>
+          <div class="row">
+            <div><label for="name">Name</label><input id="name" name="name" required autocomplete="name"></div>
+            <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+          </div>
+          <label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email">
+          <label for="address">Address or town</label><input id="address" name="address" autocomplete="street-address">
+          <label for="message">How can we help?</label><textarea id="message" name="message" required></textarea>
+          <input type="hidden" name="source" value="website contact form">
+          <!-- Bot trap: hidden from people, often filled in by spam bots. -->
+          <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Company website <input name="company_website" tabindex="-1" autocomplete="off"></label></div>
+          <button type="submit" id="submitBtn">Send request</button>
+        </form>
+        <div class="sent" id="sent">
+          <h2>Thanks, we've got it.</h2>
+          <div class="clock" id="clock">0:00</div>
+          <p>since you hit send. Check your inbox for our reply.</p>
+          <p><a href="/dashboard/?client=northside" id="watch" target="_blank">Watch it happen on the live dashboard →</a></p>
+          <p><a href="" id="again">Send another</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="services">
+    <div><h3>Heating repair</h3><p>Furnaces, boilers and heat pumps, all major brands.</p></div>
+    <div><h3>Cooling</h3><p>AC repair and replacement before the summer rush.</p></div>
+    <div><h3>Tune-ups</h3><p>$129 per system to keep it running safely all season.</p></div>
+  </section>
+</main>
+<footer><div class="wrap">Fictional demo company. Not a real business; phone numbers use the 555 range reserved for fiction.</div></footer>
+
+<script>
+  // Served by the Worker: posts to its own /lead/northside. Opened as a local file: pass ?webhook=https://YOUR-WORKER/lead/northside
+  const params = new URLSearchParams(location.search);
+  const servedByWorker = location.protocol.startsWith("http");
+  const webhookUrl = params.get("webhook") || (servedByWorker ? "/lead/northside" : "");
+  const dashboardUrl = new URL("/dashboard/?client=northside", webhookUrl ? new URL(webhookUrl, location.href) : location.href);
+
+  if (!webhookUrl) {
+    const bar = document.getElementById("demoBar");
+    bar.classList.add("warn");
+    bar.textContent = "No webhook set: open this page with ?webhook=https://YOUR-WORKER/lead/northside";
+  }
+  document.getElementById("watch").href = dashboardUrl.href;
+
+  const form = document.getElementById("leadForm");
+  const sent = document.getElementById("sent");
+  const clock = document.getElementById("clock");
+  let timer;
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!webhookUrl) return alert("Set the webhook URL first (see the red bar at the top).");
+    const button = document.getElementById("submitBtn");
+    button.disabled = true;
+    const start = Date.now();
+    try {
+      const response = await fetch(webhookUrl, { method: "POST", body: new URLSearchParams(new FormData(form)) });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+    } catch (err) {
+      button.disabled = false;
+      return alert("Could not send the form: " + err.message);
+    }
+    form.style.display = "none";
+    sent.style.display = "block";
+    timer = setInterval(() => {
+      const s = Math.floor((Date.now() - start) / 1000);
+      clock.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+    }, 250);
+  });
+
+  document.getElementById("again").addEventListener("click", (event) => {
+    event.preventDefault();
+    clearInterval(timer);
+    clock.textContent = "0:00";
+    form.reset();
+    document.getElementById("submitBtn").disabled = false;
+    sent.style.display = "none";
+    form.style.display = "block";
+  });
+</script>
+</body>
+</html>

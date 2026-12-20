@@ -1,0 +1,9 @@
+# Copy to .dev.vars for local development (never commit .dev.vars).
+# MOCK_AI=1 fakes Claude's answer so you can try the whole flow for free.
+MOCK_AI=1
+DASHBOARD_TOKEN=dev-token
+
+# Real services (optional locally; set with `npx wrangler secret put NAME` in production):
+# ANTHROPIC_API_KEY=sk-ant-...
+# RESEND_API_KEY=re_...
+# TELEGRAM_BOT_TOKEN=123456:ABC...

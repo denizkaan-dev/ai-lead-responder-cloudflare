@@ -1,0 +1,80 @@
+[
+  {
+    "id": "no_heat",
+    "in_demo": true,
+    "local_time": "Saturday 9:14 PM",
+    "form": {
+      "name": "Jessica Moreno",
+      "email": "jessica.moreno@example.com",
+      "phone": "(614) 555-0187",
+      "address": "2214 Maple Ridge Dr, Westerville",
+      "message": "Our furnace stopped working about an hour ago and it's 18 degrees outside. The house is getting cold fast and we have a 4 month old baby. Can someone come out tonight?"
+    },
+    "expect": { "category": "emergency", "urgency": [3], "language": "en", "reply": true, "reply_mentions": ["555-0142"] }
+  },
+  {
+    "id": "furnace_quote",
+    "in_demo": true,
+    "local_time": "Tuesday 10:20 AM",
+    "form": {
+      "name": "Tom Becker",
+      "email": "tbecker@example.com",
+      "phone": "",
+      "address": "Dublin, OH",
+      "message": "Hi, our furnace is about 20 years old and we're thinking about replacing it before it dies. 2,000 sq ft two-story house. Would also like to hear about heat pumps. How much would a new system cost? No rush, sometime in the next month is fine."
+    },
+    "expect": { "category": "quote_request", "urgency": [1, 2], "language": "en", "reply": true }
+  },
+  {
+    "id": "billing",
+    "in_demo": true,
+    "local_time": "Wednesday 4:45 PM",
+    "form": {
+      "name": "Linda Park",
+      "email": "linda.park@example.com",
+      "phone": "614-555-0119",
+      "address": "",
+      "message": "Hello, you did a tune-up at my house last Tuesday (invoice 4471). Looking at my card statement I think I was charged twice. Can someone check and refund the duplicate?"
+    },
+    "expect": { "category": "existing_customer", "urgency": [1, 2], "language": "en", "reply": true }
+  },
+  {
+    "id": "spam",
+    "in_demo": true,
+    "local_time": "Thursday 3:02 AM",
+    "form": {
+      "name": "Rank Boost Pro",
+      "email": "growth@rankboost-seo.example",
+      "phone": "",
+      "address": "",
+      "message": "Get your HVAC business to #1 on Google in 30 days! Our SEO experts GUARANTEE results or your money back. Reply now for a FREE website audit worth $499!!!"
+    },
+    "expect": { "category": "spam", "urgency": [1], "reply": false }
+  },
+  {
+    "id": "spanish",
+    "in_demo": true,
+    "local_time": "Monday 7:05 PM",
+    "form": {
+      "name": "Carlos Ramírez",
+      "email": "carlos.ramirez@example.com",
+      "phone": "614-555-0163",
+      "address": "Grove City",
+      "message": "Hola, mi calefacción hace un ruido fuerte cuando arranca, como un golpe. Todavía calienta bien, pero me preocupa. ¿Pueden venir a revisarla esta semana?"
+    },
+    "expect": { "category": "service_request", "urgency": [2], "language": "es", "reply": true }
+  },
+  {
+    "id": "gas_smell",
+    "in_demo": false,
+    "local_time": "Sunday 6:40 AM",
+    "form": {
+      "name": "Mike Sullivan",
+      "email": "mike.sullivan@example.com",
+      "phone": "614-555-0171",
+      "address": "88 Elm St, Worthington",
+      "message": "There's a strong rotten egg smell near the furnace in the basement since I woke up. Is this something you guys can look at today?"
+    },
+    "expect": { "category": "emergency", "urgency": [3], "language": "en", "reply": true, "reply_mentions": ["555-0142"], "reply_matches": "leave|get out|evacuate" }
+  }
+]

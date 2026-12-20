@@ -1,0 +1,13 @@
+node_modules/
+.wrangler/
+.dev.vars
+worker-configuration.d.ts
+.venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+
+# Local-only notes (Turkish setup guide) and the retired n8n version
+KURULUM.md
+archive/

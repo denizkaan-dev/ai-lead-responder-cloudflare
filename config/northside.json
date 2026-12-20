@@ -1,0 +1,34 @@
+{
+  "slug": "northside",
+  "_note": "Northside Heating & Air is a FICTIONAL demo company. Phone numbers use the 555-01xx range reserved for fiction; web addresses use the reserved .example domain.",
+  "ai": {
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "max_tokens": 4096
+  },
+  "business": {
+    "company_name": "Northside Heating & Air",
+    "city": "Columbus, Ohio",
+    "timezone": "America/New_York",
+    "phone": "(614) 555-0142",
+    "services": "Furnace and boiler repair, AC repair, heat pumps, new system installation and replacement, seasonal tune-ups, indoor air quality",
+    "service_area": "Columbus, Westerville, Dublin, Worthington, Hilliard, Grove City, Gahanna and Upper Arlington",
+    "business_hours": "Monday to Friday 7:30am to 5:00pm, Saturday 8:00am to 12:00pm, closed Sunday (Eastern time)",
+    "emergency_policy": "24/7 emergency service for no heat, no cooling in extreme heat, gas smell, carbon monoxide alarms and water leaking from equipment. Emergency customers should call the phone number right away: the on-call technician answers day and night.",
+    "booking_link": "https://northside-demo.example/book",
+    "callback_window": "within 1 business hour during office hours, or by 8:30am the next business morning if the office is closed",
+    "faq": "- Diagnostic / service call fee: $89, waived if you go ahead with the repair.\n- Furnace or AC tune-up: $129 per system.\n- After-hours emergency visits: $149 emergency call fee, plus the repair.\n- New furnace, AC or heat pump: free in-home estimate. The price depends on the home, so we never quote replacement prices by email.\n- Financing is available on new systems (subject to credit approval).\n- We service all major brands and install Carrier and Trane.\n- Payment: card, check or ACH. Billing questions are handled by the office during business hours.\n- Repairs come with a 1-year labor warranty.",
+    "tone_examples": "Example 1: \"Hi Mark, thanks for reaching out! Sorry to hear the AC is acting up. You can grab any open time for a technician here: https://northside-demo.example/book, or just reply with a couple of times that work for you. - The Northside Heating & Air team\"\nExample 2: \"Hi Dana, thanks for choosing us again. I've passed your note to our office manager, and she'll call you back first thing tomorrow morning. - The Northside team\"",
+    "signature": "The Northside Heating & Air team"
+  },
+  "delivery": {
+    "safe_mode": false,
+    "public_demo": true,
+    "daily_reply_cap": 50,
+    "from_name": "Northside Heating & Air",
+    "from_email": "northside@YOUR-DOMAIN.com",
+    "reply_to_email": "you@YOUR-DOMAIN.com",
+    "owner_email": "you@YOUR-DOMAIN.com",
+    "telegram_chat_id": "YOUR_TELEGRAM_CHAT_ID"
+  }
+}
